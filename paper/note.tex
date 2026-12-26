@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,microtype}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,longtable,xcolor}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\title{\bfseries A lower bound for the Ramsey--Paris--Harrington number $R(4)$}
+\author{Ayoub Issa\\\small Independent Researcher, Morocco}\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Let $R(k)$ be the least $N$ such that every red/green colouring of the pairs of $\{k,\dots,N\}$ has a homogeneous set $H$ with $|H|\ge\min H$ and $|H|\ge3$. It is known that $R(4)<279$ (Mills, 1985). We give an explicit colouring showing
+\[R(4)\ge45,\]
+with reproducible verification. We also record a self-contained proof of the weaker upper bound $R(4)\le461$.
+\end{abstract}
+
+\section{Introduction}
+The Paris--Harrington theorem strengthens the finite Ramsey theorem by requiring the homogeneous set to be \emph{relatively large}, and is unprovable in Peano arithmetic \cite{ph}. For pairs and two colours the numbers are provably total in arithmetic, but even the first unknown one, $R(4)$, has resisted exact determination. The question behind this note grew from a broader curiosity, begun some months ago, about the limits of what can be settled mathematically; $R(4)$ is a finite, concrete place where the difficulty can be measured.
+
+A set $H$ is \emph{bad} if it is homogeneous, $|H|\ge3$ and $|H|\ge\min H$. A colouring without bad sets is \emph{good}. Thus $R(4)-1$ is the largest $N$ admitting a good colouring of $\{4,\dots,N\}$. A homogeneous set with minimum $m\ge4$ in a good colouring has at most $m-1$ elements.
+
+Note that $R(4)$ is not the classical Ramsey number $R(4,4)=18$: here the colouring lives on $\{4,\dots,N\}$ and a homogeneous set must also be relatively large.
+
+\section{Tools}
+\begin{theorem}[Shearer \cite{shearer}]
+A triangle-free graph on $n$ vertices with average degree $d$ has an independent set of size at least $n f(d)$, where $f(d)=(d\ln d-d+1)/(d-1)^2$.
+\end{theorem}
+\begin{lemma}\label{lem:tf}
+A triangle-free graph with independence number at most $t\ge2$ has at most $t/f(t)$ vertices.
+\end{lemma}
+\begin{proof}
+Every neighbourhood is independent, so $d\le t$. As $f$ is decreasing, $t\ge\alpha\ge nf(d)\ge nf(t)$.
+\end{proof}
+This gives at most $77$, $206$ and $238$ vertices for $t=12,22,24$.
+
+\begin{lemma}[Capacity]\label{lem:cap}
+Let a good colouring contain a red set $C$ with minimum $c_0\ge4$ and $|C|=c_0-1$, and a green set $D$ all of whose elements exceed $\max C$. Then $|D|\le\sum_{c\in C}(c-2)$.
+\end{lemma}
+\begin{proof}
+No $x\in D$ is red to all of $C$, since $C\cup\{x\}$ would be red of size $c_0$ with minimum $c_0$. So $x$ has a green edge to some $c\in C$. For fixed $c$, the set consisting of $c$ and its green neighbours in $D$ is green with minimum $c\ge4$, so has at most $c-1$ elements.
+\end{proof}
+
+\section{A self-contained proof of a weaker upper bound}
+\paragraph{Status of the bounds.} Mills \cite{mills} states $R(4)<279$, with the proof omitted there. That is the best upper bound known to us, and it is far stronger than the bound proved below. The argument here is included only as a self-contained written proof of a weaker inequality. The contribution claimed is the lower bound.
+
+\begin{theorem}\label{thm:up}
+$R(4)\le461$.
+\end{theorem}
+Take a good colouring of $\{4,\dots,N\}$; we show $N\le460$. Exchanging colours if necessary, $45$ is green. Following \cite{em}, let $A$ and $B$ be the green and red neighbourhoods of $4$, with $5\in A$. Let $A_1$ and $A_2$ consist of the $x\in A\setminus\{5\}$ with $5x$ red and green respectively. If $B\ne\emptyset$ let $b_1=\min B$, and let $B_1,B_2$ consist of the other $x\in B$ with $b_1x$ green and red respectively. So
+\begin{equation}\label{eq:count}N-3\le 3+|A_1|+|A_2|+|B_1|+|B_2| .\end{equation}
+
+\paragraph{Basic constraints.} $A$ has no green triangle and $B$ no red triangle, else adding $4$ gives a bad set.
+\begin{itemize}
+\item $A_1$ has no red $K_4$ (add $5$) and no green triangle, so $|A_1|\le R(3,4)-1=8$.
+\item $A_2$ is red, since a green edge in it, with $4,5$, is bad. With $a_2=\min A_2$ we get $|A_2|\le a_2-1$.
+\item $B_1$ has no red triangle and no green set of size $b_1-1$.
+\item $B_2$ is green, since a red edge in it, with $b_1$, is a red triangle in $B$. With $b_2=\min B_2$ we get $|B_2|\le b_2-1$.
+\end{itemize}
+Every $v$ with $5<v<\min(a_2,b_1)$ lies in $A_1$, so $\min(a_2,b_1)\le14$. Every $v$ with $5<v<b_1$ lies in $A$, so $b_1\le 6+|A_1|+|A_2\cap[6,b_1)|\le 13+a_2$. If $B=\emptyset$ or $A_2=\emptyset$, the corresponding terms vanish and the bounds below only improve.
+
+\paragraph{Case I: $b_1\le14$.} Lemma \ref{lem:tf} with $t=12$ gives $|B_1|\le77$. Let $c_1<c_2$ be $a_2,b_2$ in increasing order. Below $c_1$ lie only $4,5,b_1$ and elements of $A_1\cup B_1$, so $c_1\le 4+3+8+77=92$, and the set starting at $c_1$ has at most $91$ elements. Then $c_2\le 4+3+8+77+91=183$, and the other set has at most $182$. By \eqref{eq:count}, $N-3\le3+8+77+91+182=361$, so $N\le364$.
+
+\paragraph{Case II: $15\le b_1\le26$.} Now $[6,14]\subset A$ and $a_2\le14$.
+
+\emph{II(a): $A_1\cap[6,14]$ contains a red triangle $xyz$.} Here $|A_2|\le13$ and $|B_1|\le238$. The set $C=\{5,x,y,z\}$ is red of size $4$. Lemma \ref{lem:cap} with $D=B_2$ gives $|B_2|\le 3+10+11+12=36$. Hence $N-3\le3+8+13+238+36=298$, so $N\le301$.
+
+\emph{II(b): it contains none.} It has no green triangle either, so $|A_1\cap[6,14]|\le5$ and $|A_2\cap[6,14]|\ge4$. Thus $a_2\le11$, $|A_2|\le10$ and $b_1\le24$. Lemma \ref{lem:tf} with $t=22$ gives $|B_1|\le206$. Below $b_2$ lie only $4,5,b_1$ and elements of $A_1\cup A_2\cup B_1$, so $b_2\le 4+3+8+10+206=231$ and $|B_2|\le230$. Hence $N-3\le3+8+10+206+230=457$, so $N\le460$.
+
+\paragraph{Case III: $b_1\ge27$.} This case is impossible \cite{em}; we include the argument. Since $b_1\le13+a_2$ we have $a_2\ge14$, hence $a_2=14$, $b_1=27$, $A_1=[6,13]$ and $A_2=[14,26]$. The set $[5,9]$ is not red, so some $pq$ with $6\le p<q\le9$ is green. The red neighbours of $p$ in $A_2$, with $p$, form a red set, so number at most $p-2\le6$; hence $p$ has at least $7$ green neighbours there. Its red neighbours in $A_1$ contain no red triangle (add $5,p$) and no green triangle, so number at most $5$; hence at least $2$ are green. The green neighbourhood $G$ of $p$ in $A_1\cup A_2$ therefore has at least $9$ elements and contains $q$. A green edge in $G$, with $4,p$, would be bad. So $G$ is red, $\min G\le q\le9\le|G|$, a contradiction. \qed
+
+\begin{table}[h]\centering\begin{tabular}{lrr}\toprule case & largest possible $N$ & binding tool\\\midrule
+I & 364 & Shearer\\ II(a) & 301 & capacity lemma\\ II(b) & 460 & Shearer\\ III & impossible & direct\\\bottomrule\end{tabular}\caption{The case analysis.}\end{table}
+
+\section{The lower bound}
+\begin{theorem}\label{thm:low}
+$R(4)\ge45$.
+\end{theorem}
+\begin{proof}
+The colouring of $\{4,\dots,44\}$ in the Appendix (Figure \ref{fig:c}) is good: for each vertex $a$ and each colour, the largest homogeneous set with minimum $a$ has fewer than $a$ elements. This is a finite check by exhaustive clique enumeration.
+\end{proof}
+The colouring was found by weighted local search over its $820$ pairs, extending $N$ one vertex at a time, and verified by an independent clique enumerator. Failure of the search for larger $N$ says nothing about upper bounds.
+\begin{figure}[h]\centering\includegraphics[width=.62\linewidth]{fig/certificate.pdf}\caption{The good colouring of $\{4,\dots,44\}$. Red and green cells are the two colours.}\label{fig:c}\end{figure}
+
+\section{Related small values}
+Let $R(k;3)$ be the least $N$ forcing a green triangle or a red bad set in $\{k,\dots,N\}$. These small values are treated by Mills \cite{mills}. Exhaustive backtracking reproduces $R(1;3)=6$, $R(2;3)=8$ and $R(3;3)=11$. It also finds valid colourings showing $R(4;3)\ge18$; the search did not terminate, and no priority is claimed for this bound.
+
+\section{Open problems}
+Narrow $45\le R(4)\le278$; publish a full proof of the upper bound; and raise the lower bound with a modern SAT solver.
+Mills' Lemma 3 gives the composition $R(4)\ge 2R(4;3)-1$, a second route to lower bounds.
+
+\section*{Code and data availability}
+Code, certificates and verification scripts are available at \url{https://github.com/ayoubissa344-ship-it/r4-bounds}.
+
+\appendix
+\section{The colouring certifying $R(4)\ge45$}
+Row $i$ gives the colours of $\{i,j\}$ for $j=i+1,\dots,44$, in blocks of five ($1$ = red, $0$ = green).
+{\footnotesize\begin{longtable}{rl}\toprule $i$ & colours\\\midrule\endhead
+\input{rows.tex}
+\end{longtable}}
+
+\begin{thebibliography}{9}
+\bibitem{em} P. Erd\H{o}s and G. Mills, Some bounds for the Ramsey--Paris--Harrington numbers, \emph{J. Combin. Theory Ser. A} 30 (1981), 53--70.
+\bibitem{mills} G. Mills, Ramsey--Paris--Harrington numbers for graphs, \emph{J. Combin. Theory Ser. A} 38 (1985), 30--37.
+\bibitem{ph} J. Paris and L. Harrington, A mathematical incompleteness in Peano arithmetic, in \emph{Handbook of Mathematical Logic}, North-Holland, 1977, 1133--1142.
+\bibitem{shearer} J. B. Shearer, A note on the independence number of triangle-free graphs, \emph{Discrete Math.} 46 (1983), 83--87.
+\end{thebibliography}
+\end{document}

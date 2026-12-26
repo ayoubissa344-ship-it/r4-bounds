@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,float,enumitem,longtable}
+\usepackage[most]{tcolorbox}\tcbuselibrary{listings,breakable}
+\usepackage[hidelinks]{hyperref}
+\linespread{1.04}\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Kb}{\overline{K}}\newcommand{\PA}{\mathsf{PA}}\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\fig}[3][\linewidth]{\begin{figure}[H]\centering\includegraphics[width=#1]{fig/f#2.pdf}\caption{#3}\end{figure}}
+\newcommand{\codebox}[2]{\tcbinputlisting{listing file={code/#1},listing only,breakable,enhanced,title={#2},colframe=blue!30!black,colback=black!2,listing options={basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true}}}
+\title{\bfseries The Frontier of Mathematical Resolvability\\[4pt]\large Class-relative undecidability, natural independent problems,\\and a lower bound for a Paris--Harrington number}
+\author{Ayoub Issa\\ \small Independent Researcher, Morocco}
+\date{December 2026}
+\newtheorem{capacity}[theorem]{Lemma}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can one construct a natural, completely specified problem that no system of a given class can settle without assumptions exceeding its foundations? We show how the answer depends on the class: never for all sound systems, constructively yes for every effectively presented sound class, and with natural statements at particular calibrated strengths. We then turn to a concrete finite point on this frontier. For the Ramsey--Paris--Harrington number $R(4)$ of pairs in two colours, where Mills proved $R(4)<279$, we give an explicit certified colouring showing $R(4)\ge45$. The first part is a unified exposition of classical material.
+\end{abstract}
+\tableofcontents
+\newpage
+\section{Introduction}
+\subsection{Origin of the question}
+This inquiry grew out of curiosity and self-questioning that began several months ago. Its central question received a precise formulation only recently. The delay is part of the story: a question about the limits of reasoning is easy to pose vaguely and hard to pose so that it admits a theorem. Words such as \emph{problem}, \emph{system}, \emph{natural}, \emph{resolve} and \emph{extra assumption} each hide a choice, and different choices give answers ranging from trivially false to deep.
+
+\subsection{The central question}
+\begin{tcolorbox}[colframe=blue!30!black,colback=blue!3]
+Is there a natural, completely specified mathematical problem for which one can prove that no computational or inferential system in a specified class can settle it without additional assumptions exceeding that system's foundational resources?
+\end{tcolorbox}
+The answer defended here is: \emph{yes, relative to a class; never absolutely; and naturalness is available at some strength levels, at the price of a more delicate proof}.
+
+\subsection{Contributions and scope}
+The diagonal method goes back to G\"odel \cite{godel} and Turing \cite{turing}; Sections 4--10 organise classical material and claim no new independence theorem. The specific contribution is the lower bound $R(4)\ge45$ and its reproducible certificate. Priority rests on a literature search that was not exhaustive.
+
+\section{Historical landscape}
+Hilbert's programme asked for a secure, finitary justification of mathematics and for a mechanical method deciding logical validity. G\"odel's 1931 theorems showed that a consistent, effectively axiomatised theory containing enough arithmetic is incomplete and, under mild conditions, cannot prove its own consistency \cite{godel}. Rosser weakened the soundness hypothesis of the first theorem to plain consistency \cite{rosser}. Church and Turing showed that no algorithm decides first-order validity; Turing's route passed through the halting problem \cite{turing}.
+
+Gentzen then showed that the consistency of $\PA$ follows from transfinite induction up to the ordinal $\varepsilon_0$ for a simple class of predicates, over a weak base \cite{gentzen}. This converted a negative result into a measurement: theories can be compared by the well-orderings they justify. Turing \cite{turing39} and Feferman \cite{feferman} studied transfinite progressions obtained by repeatedly adding reflection principles, showing both the power of iteration and its dependence on how ordinals are named.
+
+In set theory, G\"odel's constructible universe \cite{godelL} and Cohen's forcing \cite{cohen} showed that the continuum hypothesis is neither provable nor refutable in $\ZFC$, assuming $\ZFC$ consistent. In number theory, the Davis--Putnam--Robinson programme, completed by Matiyasevich \cite{mat}, showed that every computably enumerable set is Diophantine, settling Hilbert's tenth problem negatively.
+
+A third line sought \emph{mathematical} rather than metamathematical examples. Goodstein had already proved a termination theorem using ordinals in 1944 \cite{goodstein}; its unprovability in $\PA$ was established in 1982 \cite{kp}, after the Paris--Harrington theorem of 1977 \cite{ph}. Friedman and coauthors pushed the phenomenon to much stronger systems through Kruskal's theorem and the graph minor theorem \cite{frs,simpson}.
+
+\section{A formal framework}
+\subsection{Problems and instances}
+Fix a standard effective enumeration $(\varphi_e)_{e\in\mathbb N}$ of partial computable functions. Let $K=\{e:\varphi_e(e)\downarrow\}$ and $\Kb$ its complement. A \emph{problem} is a set of sentences each with a determinate truth value in $\mathbb N$; an \emph{instance} is one sentence. ``$e\in\Kb$'' is a $\Pi_1$ sentence: it asserts that no finite computation of a certain kind exists.
+
+The distinction between a problem and an instance is essential. A problem is \emph{algorithmically undecidable} if no algorithm answers all its instances. An instance is never algorithmically undecidable, since one of the two constant algorithms answers it correctly. What an instance can be is \emph{independent} of a theory.
+
+\subsection{Resolution systems}
+\begin{definition}
+A \emph{resolution system} is a computably enumerable set $S$ of verdicts, each of the form $\langle e,\mathsf{halts}\rangle$ or $\langle e,\mathsf{diverges}\rangle$. It is \emph{sound} if every verdict in it is true, \emph{consistent} if it never contains both verdicts for one $e$, and $\Sigma_1$\emph{-complete} if it contains $\langle e,\mathsf{halts}\rangle$ for every $e\in K$. It \emph{resolves} $e$ if it contains a verdict on $e$. Put $V(S)=\{e:\langle e,\mathsf{diverges}\rangle\in S\}$.
+\end{definition}
+This abstraction covers any deterministic procedure, any proof search in an effectively axiomatised theory, any dovetailed combination of such, and any computable heuristic whose outputs are treated as verdicts. It covers randomised procedures when ``verdict'' means an output with probability above a fixed computably approximable threshold. It does \emph{not} cover an oracle, an infinitary rule such as the $\omega$-rule, or a physical process not simulable by a Turing machine; whether such processes exist is outside mathematics.
+
+\begin{example}
+Let $T$ be an effectively axiomatised theory interpreting elementary arithmetic. Then $S_T=\{\langle e,h\rangle: T\vdash$ the arithmetised statement $\}$ is a resolution system. It is $\Sigma_1$-complete, and sound whenever $T$ is $\Sigma_1$- and $\Pi_1$-sound on these statements.
+\end{example}
+
+\subsection{``Without extra assumptions''}
+\begin{definition}
+The \emph{foundations} of $S_T$ are the axioms and rules of $T$. An assumption $\alpha$ \emph{exceeds} them if $T\nvdash\alpha$. An instance $\sigma$ is \emph{unresolved from within} if $T\nvdash\sigma$ and $T\nvdash\neg\sigma$.
+\end{definition}
+\subsection{Naturalness}
+No formal definition of naturalness commands agreement, and we do not offer one as mathematics. We use a declared checklist:
+\begin{enumerate}[label=\textbf{N\arabic*.}]
+\item The statement can be phrased without mentioning syntax, proofs or an enumeration of programs.
+\item Its objects belong to ordinary mathematical practice (numbers, trees, graphs, colourings).
+\item Its strength is calibrated: one knows which principle it is equivalent to, not merely that some theory misses it.
+\end{enumerate}
+\fig{03}{The verdict sets of sound systems lie inside $\Kb$. For an effective family their union remains computably enumerable and therefore misses points of $\Kb$. Schematic.}
+
+\section{There is no absolute barrier}
+\begin{theorem}\label{thm:noabs}
+For every $e\in\mathbb N$ there is a sound resolution system resolving $e$. Consequently no instance is unresolved by all sound resolution systems.
+\end{theorem}
+\begin{proof}
+Exactly one of $\{\langle e,\mathsf{halts}\rangle\}$ and $\{\langle e,\mathsf{diverges}\rangle\}$ is sound. Both are finite, hence computably enumerable.
+\end{proof}
+The proof is non-constructive: it does not say which system is the sound one. That is the point. The difficulty lies not in the existence of a resolving system but in the \emph{justification} for trusting it.
+
+The same holds deductively. If $T$ is consistent and $\sigma$ independent of $T$, then both $T+\sigma$ and $T+\neg\sigma$ are consistent, and one of them is correct in the standard model when $T$ is. Undecidability is therefore a relation between a sentence and a foundation, not a property of a sentence.
+
+\begin{corollary}
+The central question has a negative answer if ``class'' is read as ``all sound systems'', and can only have a positive answer for proper classes of systems.
+\end{corollary}
+\begin{remark}
+One may restrict to systems whose axioms are ``evident''. This moves the difficulty into the word \emph{evident}; it then ceases to be a theorem of mathematics and becomes a thesis in philosophy of mathematics.
+\end{remark}
+
+\section{The diagonal barrier}
+\begin{theorem}[Diagonal witness]\label{thm:diag}
+Let $S$ be a sound resolution system. From an index of an enumerator of $S$ one can compute $d$ such that $d\in\Kb$ and $S$ does not resolve $d$.
+\end{theorem}
+\begin{proof}
+Define a partial computable $\psi(i,x)$ which enumerates the system with enumerator $i$ and halts, returning $0$, precisely when $\langle x,\mathsf{diverges}\rangle$ appears. By the $s$-$m$-$n$ theorem there is a total computable $g$ with $\varphi_{g(i)}(x)=\psi(i,x)$. Let $d=g(i)$ where $i$ enumerates $S$.
+
+Suppose $\langle d,\mathsf{diverges}\rangle\in S$. Then $\psi(i,d)$ halts, so $\varphi_d(d)\downarrow$, contradicting soundness. Hence the verdict never appears. Therefore $\psi(i,d)$ searches forever, so $d\in\Kb$. Finally $\langle d,\mathsf{halts}\rangle$ would be false, so soundness excludes it.
+\end{proof}
+\fig[.82\linewidth]{02}{The diagonal program. The branch in red is never taken when the system is sound.}
+\begin{theorem}[Consistency form]\label{thm:cons}
+If $S$ is consistent and $\Sigma_1$-complete, the same $d$ lies in $\Kb$ and $\langle d,\mathsf{diverges}\rangle\notin S$.
+\end{theorem}
+\begin{proof}
+If the verdict appeared, $\varphi_d(d)$ would halt, so by $\Sigma_1$-completeness $\langle d,\mathsf{halts}\rangle\in S$ as well, contradicting consistency. Hence it never appears and $\varphi_d(d)$ diverges.
+\end{proof}
+Theorem~\ref{thm:cons} does not exclude a false verdict $\langle d,\mathsf{halts}\rangle$. Removing that possibility from consistency alone is Rosser's refinement \cite{rosser}, which requires the system to reason about the order in which proofs are found, structure that bare verdict sets lack.
+
+\begin{remark}[Effectiveness]
+The witness is computed uniformly from a description of the system. The system can itself compute $d$; what it cannot do is certify its divergence without ceasing to be sound.
+\end{remark}
+\begin{remark}[Mechanism of escape]
+The stronger system $S'=S\cup\{\langle d,\mathsf{diverges}\rangle\}$ is sound and resolves $d$. It has its own witness $d'$. The extra assumption needed for $d$ is as small as one $\Pi_1$ sentence.
+\end{remark}
+
+\section{Barriers for classes of systems}
+\begin{theorem}[Uniform classes]\label{thm:uniform}
+Let $\mathcal C=(S_i)_{i\in\mathbb N}$ be uniformly computably enumerable sound systems. There is a $d_{\mathcal C}\in\Kb$ resolved by no $S_i$.
+\end{theorem}
+\begin{proof}
+The union $S^*=\bigcup_i S_i$ is computably enumerable by dovetailing, and sound since each verdict comes from a sound system. Apply Theorem~\ref{thm:diag} to $S^*$.
+\end{proof}
+\begin{corollary}
+There is one instance unresolved by every member of any computably enumerable list of sound effectively axiomatised theories, for instance any such list of fragments and finite extensions of a sound theory.
+\end{corollary}
+
+\begin{proposition}[Exact criterion]\label{prop:crit}
+Let $\mathcal C$ be any class of sound systems and $V(\mathcal C)=\bigcup_{S\in\mathcal C}V(S)$. A divergent instance unresolved by all members exists iff $V(\mathcal C)\neq\Kb$. A sufficient condition is that $V(\mathcal C)$ is contained in a c.e.\ subset of $\Kb$.
+\end{proposition}
+\begin{proof}
+The equivalence unfolds the definitions. For sufficiency, a c.e.\ subset of $\Kb$ is the verdict set of a sound system, to which Theorem~\ref{thm:diag} applies.
+\end{proof}
+The sufficient condition is not necessary. Fix $d_0\in\Kb$ and let $\mathcal C$ consist of all sound systems that do not resolve $d_0$. Then $V(\mathcal C)=\Kb\setminus\{d_0\}$, which is not contained in a c.e.\ subset of $\Kb$: such a subset, with possibly $d_0$ added, would make $\Kb$ c.e. Yet $d_0$ is a common witness.
+
+\begin{proposition}[Towers never close]
+Let $S_0$ be sound, $d_n$ the witness for $S_n$, and $S_{n+1}=S_n\cup\{\langle d_n,\mathsf{diverges}\rangle\}$. Every $S_n$ is sound, the $d_n$ are pairwise distinct, and $S_\omega=\bigcup_n S_n$ again has an unresolved witness $d_\omega$.
+\end{proposition}
+\begin{proof}
+Soundness follows by induction. For $m<n$, $S_n$ resolves $d_m$ but not $d_n$. The sequence is computable uniformly in $n$, so Theorem~\ref{thm:uniform} applies.
+\end{proof}
+One may continue through recursive ordinals. At limit stages the construction depends on a chosen notation for the ordinal, and Turing and Feferman showed that this dependence is not cosmetic \cite{turing39,feferman}. Completeness for classes of true sentences can be obtained along suitable paths, but recognising the suitable path is itself non-effective: the difficulty is relocated, not removed.
+
+\begin{table}[H]\centering\small\begin{tabular}{p{5.2cm}p{3.2cm}p{4.6cm}}\toprule
+Class $\mathcal C$ & Common witness? & Reason\\\midrule
+One sound system & yes & Theorem \ref{thm:diag}\\
+Uniformly c.e.\ sound family & yes & Theorem \ref{thm:uniform}\\
+All sound systems & no & Theorem \ref{thm:noabs}\\
+Sound systems omitting $d_0$ & yes, $d_0$ & by definition\\
+Unsound but consistent systems & side-dependent & Theorem \ref{thm:cons}\\
+Oracle machines with oracle $A$ & yes, relative to $A$ & relativised diagonal\\\bottomrule
+\end{tabular}\caption{Which classes admit a single unresolved instance.}\end{table}
+
+\subsection{Relativisation and the arithmetical hierarchy}
+The proof of Theorem~\ref{thm:diag} relativises verbatim. For systems that may consult an oracle $A$, the witness states the divergence of an oracle program, a sentence outside what $A$ settles. Taking $A=\emptyset'$, the halting set, resolves every instance of $\Kb$ and produces new unresolved instances one level up. There is no top level: the jump operator is strictly increasing in Turing degree.
+
+\section{Resource-bounded and quantitative forms}
+Undecidability has a quantitative shadow. Let $S(n)$ be the maximal number of steps of a halting $n$-state, two-symbol Turing machine on blank tape \cite{rado}.
+\begin{proposition}
+$S(n)$ eventually exceeds every computable function.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Given computable $f$, a machine with $O(\log n)+c$ states writes $n$, computes $f(2n)$, then idles for longer than that. For large $n$ it uses at most $n$ states, so $S(n)>f(2n)$; monotonicity of $S$ finishes the argument.
+\end{proof}
+Consequently, for a given sound theory $T$ there is an $n_T$ such that $T$ cannot prove the exact value of $S(n)$ for $n\ge n_T$. Explicit machines whose halting is independent of $\ZFC$ (assuming suitable consistency hypotheses) have been constructed \cite{ya}, and later work reduced their size considerably. In the other direction the value $S(5)=47{,}176{,}870$ has been established with a machine-checked proof \cite{bb5}. The frontier between settled and unsettleable therefore lies somewhere above five states, and its location relative to $\ZFC$ is unknown.
+
+A second quantitative effect concerns proof length. G\"odel observed that passing to a stronger system can shorten proofs of already provable statements by more than any computable factor \cite{speedup}. Extra assumptions thus matter even below the independence frontier: a statement may be resolvable in principle and not in any feasible resource bound.
+
+\section{Arithmetic realisation}
+The witness of Theorem~\ref{thm:uniform} refers to programs. The MRDP theorem removes this.
+\begin{theorem}[MRDP \cite{mat,davis}]
+For every c.e.\ set $A$ there is a polynomial $p_A$ with integer coefficients such that $a\in A$ iff $p_A(a,x_1,\dots,x_k)=0$ has a solution in natural numbers.
+\end{theorem}
+\begin{corollary}
+For every uniformly c.e.\ sound family $\mathcal C$ there is a Diophantine equation without solutions whose unsolvability no member of $\mathcal C$ certifies.
+\end{corollary}
+\begin{proof}
+Take $A=K$ and $a=d_{\mathcal C}$.
+\end{proof}
+This meets N2 and formally N1, since only a polynomial appears. It fails the spirit of naturalness: the coefficients encode the class $\mathcal C$, and no one would write the equation down for its own sake. Universal polynomials with few unknowns exist \cite{jones}, but economy of variables is not the same as mathematical motivation.
+
+\subsection{Why solution size cannot be bounded}
+If some computable $B(a)$ bounded the smallest solution of $p_K$, then $K$ would be decidable by exhaustive search. Even in the decidable Pell family $x^2-Dy^2=1$, minimal solutions vary violently with $D$ . This is an analogy only: Pell growth is computably bounded.
+
+\section{Ordinal calibration}
+\subsection{Well-orderings as currency}
+Every ordinal below $\varepsilon_0$ has a unique Cantor normal form $\omega^{\alpha_1}c_1+\dots+\omega^{\alpha_k}c_k$ with $\alpha_1>\dots>\alpha_k$ and positive integers $c_i$. The \emph{proof-theoretic ordinal} of a theory measures, roughly, the order types of simple well-orderings it can verify.
+\fig[.95\linewidth]{01}{A ladder of foundational strength with a representative statement at each level. ``Beyond'' means not provable at the indicated level.}
+\begin{table}[H]\centering\small\begin{tabular}{lll}\toprule
+Theory & Proof-theoretic ordinal & Source\\\midrule
+$\mathsf{EA}$ & $\omega^3$ & standard\\
+$\mathsf{PRA}$, $\mathsf{I}\Sigma_1$ & $\omega^\omega$ & \cite{simpson}\\
+$\PA$, $\mathsf{ACA}_0$ & $\varepsilon_0$ & \cite{gentzen}\\
+$\mathsf{ATR}_0$ & $\Gamma_0$ & \cite{simpson}\\
+$\Pi^1_1\text{-}\mathsf{CA}_0$ & $\psi_0(\Omega_\omega)$ & \cite{buchholz,simpson}\\\bottomrule
+\end{tabular}\caption{Standard calibrations.}\end{table}
+
+\subsection{The Hardy hierarchy}
+For ordinals with fundamental sequences $\lambda[n]$ define
+\[H_0(n)=n,\qquad H_{\alpha+1}(n)=H_\alpha(n+1),\qquad H_\lambda(n)=H_{\lambda[n]}(n).\]
+We take $\omega[n]=n+1$ and extend hereditarily. Then $H_k(n)=n+k$, $H_\omega(n)=2n+1$ and $H_{\omega\cdot 2}(n)=4n+3$. A classical theorem of Wainer and others states that the provably total computable functions of $\PA$ are bounded by levels of fast-growing hierarchies below $\varepsilon_0$ \cite{wainer,ks}. A function outgrowing all of them cannot be proved total in $\PA$.
+\fig[.9\linewidth]{09}{Low levels of the Hardy hierarchy with $\omega[n]=n+1$.}
+\begin{table}[H]\centering\begin{tabular}{crrr}\toprule
+$n$ & $H_\omega(n)$ & $H_{\omega\cdot2}(n)$ & $H_{\omega\cdot3}(n)$\\\midrule
+1&3&7&15\\2&5&11&23\\3&7&15&31\\4&9&19&39\\5&11&23&47\\\bottomrule\end{tabular}\caption{Computed values.}\end{table}
+
+\section{Natural examples}
+\subsection{Goodstein sequences}
+Write $m$ in \emph{hereditary base $b$}: expand in base $b$, then expand the exponents, recursively. Let $\beta_b(m)$ replace every $b$ by $b+1$. Define $G_0(m)=m$ and $G_{k+1}(m)=\beta_{k+2}(G_k(m))-1$ while $G_k(m)>0$.
+\begin{theorem}[Goodstein \cite{goodstein}]\label{thm:good}
+For every $m$ the sequence $G_k(m)$ reaches $0$.
+\end{theorem}
+\begin{proof}
+Let $o_b(n)$ be the ordinal obtained from the hereditary base-$b$ form of $n$ by replacing $b$ with $\omega$, digits becoming right coefficients. This map is strictly increasing in $n$: compare leading exponents (by induction), then leading digits, then remainders. Moreover $o_{b+1}(\beta_b(n))=o_b(n)$. Hence
+\[o_{k+3}(G_{k+1}(m))<o_{k+3}(\beta_{k+2}(G_k(m)))=o_{k+2}(G_k(m)).\]
+While the sequence is positive these ordinals strictly decrease, which well-foundedness permits only finitely often.
+\end{proof}
+\fig[.9\linewidth]{10}{The ordinal descent of $G(3)$. The values may stay constant; the ordinals strictly fall.}
+\begin{theorem}[Kirby--Paris \cite{kp}]
+$\PA$, if consistent, does not prove that every Goodstein sequence terminates.
+\end{theorem}
+The proof shows that the termination time, as a function of $m$, outgrows the provably total functions of $\PA$; Cichon gave a short argument through the Hardy hierarchy \cite{cichon}: if $\alpha=o_2(m)$, the base reached at termination is $H_\alpha(2)$ under suitable fundamental sequences. Each individual instance ``$G(m)$ terminates'' is provable in $\PA$ by computation. Independence concerns the universally quantified statement, which is $\Pi_2$.
+
+\subsection{The exact termination time of $G(4)$}
+For $m=1,2,3$ direct iteration terminates with final base $3,5,7$, equal to $H_{o_2(m)}(2)$. For $m=4$ direct iteration is infeasible, but the dynamics below $\omega^3$ accelerate. A value $a b^2+b\,b+c$ at base $b=B$ has ordinal $\omega^2a+\omega b+c$. The constant term is exhausted by $B\mapsto B+c$. Exhausting the $\omega$-coefficient obeys:
+\begin{lemma}
+From state $(a,b,0)$ at base $B$ with $b\ge1$, after finitely many steps one reaches $(a,0,0)$ at base $2^b(B+1)-1$.
+\end{lemma}
+\begin{proof}
+One step gives $(a,b-1,B)$ at base $B+1$; $B$ further steps give $(a,b-1,0)$ at base $2B+1$. Thus $B+1$ doubles each time $b$ decreases by one.
+\end{proof}
+\begin{table}[H]\centering\small\begin{tabular}{rrrl}\toprule
+$a$&$b$&$c$&base $B$\\\midrule
+2&2&2&3\\2&2&0&5\\2&0&0&23\\1&23&23&24\\1&23&0&47\\1&0&0&$402{,}653{,}183$\\0&$402{,}653{,}183$&$402{,}653{,}183$&$402{,}653{,}184$\\0&$402{,}653{,}183$&0&$805{,}306{,}367$\\0&0&0&$3\cdot 2^{402{,}653{,}211}-1$\\\bottomrule\end{tabular}\caption{The complete accelerated run of $G(4)$, after the first step. The final base is obtained by exact integer arithmetic.}\end{table}
+Hence $G(4)$ first vanishes at step $3\cdot2^{402653211}-3$, a number with $121{,}210{,}695$ decimal digits, matching the known value.
+\subsection{The Hydra}
+A Hydra is a finite rooted tree. At step $n$ Hercules removes a leaf. If its parent is not the root, the grandparent sprouts $n$ new copies of the subtree at the parent, taken after the removal.
+\begin{theorem}[\cite{kp}]
+Every strategy wins, but $\PA$ cannot prove it.
+\end{theorem}
+Termination follows by assigning to a leaf the ordinal $0$ and to a node with children of ordinals $\alpha_1\ge\dots\ge\alpha_k$ the natural sum $\omega^{\alpha_1}\#\dots\#\omega^{\alpha_k}$; every cut strictly decreases the ordinal of the root.
+\fig{13}{Six snapshots of the Hydra with one neck carrying two heads, leftmost strategy. Red: heads.}
+
+\subsection{Paris--Harrington}
+A finite set $H\subset\mathbb N$ is \emph{relatively large} if $|H|\ge\min H$. The principle PH states: for all $n,c,k$ there is $N$ such that every $c$-colouring of the $n$-subsets of $\{1,\dots,N\}$ has a homogeneous relatively large $H$ with $|H|\ge k$.
+\begin{theorem}[Paris--Harrington \cite{ph}]
+PH is true and, if $\PA$ is consistent, not provable in $\PA$. Over weak arithmetic it is equivalent to the $1$-consistency of $\PA$.
+\end{theorem}
+Truth follows from the infinite Ramsey theorem and K\H{o}nig's lemma. This example is instructive because a one-clause change to finite Ramsey theory, which is provable in $\PA$, crosses the frontier. A related principle is due to Kanamori and McAloon \cite{km}.
+
+\subsection{Beyond arithmetic}
+Kruskal's theorem says that finite trees are well-quasi-ordered under homeomorphic embedding \cite{kruskal}. Friedman showed that it, and natural finite forms of it, are not provable in $\mathsf{ATR}_0$ \cite{simpson}. The Robertson--Seymour graph minor theorem \cite{rs} is not provable in $\Pi^1_1\text{-}\mathsf{CA}_0$ \cite{frs}. Both are provable in far weaker theories than $\ZFC$. The continuum hypothesis is independent of $\ZFC$ itself but is not an arithmetical statement: its truth value can be altered by forcing, which arithmetical sentences cannot.
+
+\subsection{Scorecard}
+\begin{table}[H]\centering\small\begin{tabular}{lcccl}\toprule
+Statement & N1 & N2 & N3 & Barrier class\\\midrule
+Diagonal divergence & no & no & yes & any chosen c.e.\ sound class\\
+Diophantine witness & formally & formally & yes & same\\
+Goodstein & yes & yes & yes & provable in $\PA$\\
+Hydra & yes & yes & yes & provable in $\PA$\\
+Paris--Harrington & yes & yes & yes & provable in $\PA$\\
+Finite Kruskal forms & yes & yes & yes & up to $\mathsf{ATR}_0$\\
+Graph minor theorem & yes & yes & partly & up to $\Pi^1_1\text{-}\mathsf{CA}_0$\\
+Continuum hypothesis & yes & yes & -- & $\ZFC$ (both directions)\\\bottomrule
+\end{tabular}\caption{Assessment against the declared checklist. ``Partly'': exact reverse-mathematical strength is more delicate.}\end{table}
+The table shows the trade-off at the heart of the question. The construction that reaches \emph{any} effective class is unnatural; the natural statements reach particular, fixed levels. Extending naturalness to arbitrary strong classes, especially $\ZFC$ and its large-cardinal extensions for arithmetical statements, is a research programme (notably Friedman's) rather than a finished chapter.
+
+\section{The number $R(4)$: setting and tools}
+Let $R(k)$ be the least $N$ such that every red/green colouring of the pairs of $\{k,\dots,N\}$ has a homogeneous $H$ with $|H|\ge\max(3,\min H)$. Such an $H$ is called \emph{bad}; a colouring without bad sets is \emph{good}. Erd\H{o}s and Mills \cite{em} proved $R(1)=6$, $R(2)=8$, $R(3)=13$ and $R(4)\le687$, improved to $685$ in a note added in proof. Mills \cite{mills} later stated $R(4)<279$. The principle for all parameters is unprovable in $\PA$ \cite{ph}; a single value is a finite question whose difficulty is purely quantitative.
+
+\begin{theorem}[Shearer \cite{shearer}]
+A triangle-free graph on $n$ vertices with average degree $d$ has an independent set of size at least $n f(d)$, where $f(d)=(d\ln d-d+1)/(d-1)^2$.
+\end{theorem}
+\begin{lemma}\label{lem:tf}
+A triangle-free graph with independence number at most $t\ge2$ has at most $t/f(t)$ vertices.
+\end{lemma}
+\begin{proof}
+Every neighbourhood is independent, so $d\le t$. As $f$ is decreasing, $t\ge\alpha\ge nf(d)\ge nf(t)$.
+\end{proof}
+This gives at most $77$, $206$ and $238$ vertices for $t=12,22,24$.
+
+\begin{figure}[H]\centering\includegraphics[width=.85\linewidth]{fig/shearer.pdf}\caption{The vertex bound of Lemma~\ref{lem:tf} as a function of $t$.}\end{figure}
+\begin{capacity}[Capacity]\label{lem:cap}
+Let a good colouring contain a red set $C$ with minimum $c_0\ge4$ and $|C|=c_0-1$, and a green set $D$ all of whose elements exceed $\max C$. Then $|D|\le\sum_{c\in C}(c-2)$.
+\end{capacity}
+\begin{proof}
+No $x\in D$ is red to all of $C$, since $C\cup\{x\}$ would be red of size $c_0$ with minimum $c_0$. So $x$ has a green edge to some $c\in C$. For fixed $c$, the set consisting of $c$ and its green neighbours in $D$ is green with minimum $c\ge4$, so has at most $c-1$ elements.
+\end{proof}
+
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{fig/history.pdf}\caption{Published upper bounds (grey) and the interval after this work.}\end{figure}
+\section{A self-contained proof of a weaker upper bound}
+\paragraph{Status of the bounds.} Mills \cite{mills} states $R(4)<279$, with the proof omitted there. That is the best upper bound known to us, and it is far stronger than the bound proved below. The argument here is included only as a self-contained written proof of a weaker inequality. The contribution claimed is the lower bound.
+
+\begin{theorem}\label{thm:up}
+$R(4)\le461$.
+\end{theorem}
+Take a good colouring of $\{4,\dots,N\}$; we show $N\le460$. Exchanging colours if necessary, $45$ is green. Following \cite{em}, let $A$ and $B$ be the green and red neighbourhoods of $4$, with $5\in A$. Let $A_1$ and $A_2$ consist of the $x\in A\setminus\{5\}$ with $5x$ red and green respectively. If $B\ne\emptyset$ let $b_1=\min B$, and let $B_1,B_2$ consist of the other $x\in B$ with $b_1x$ green and red respectively. So
+\begin{equation}\label{eq:count}N-3\le 3+|A_1|+|A_2|+|B_1|+|B_2| .\end{equation}
+
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{fig/decomposition.pdf}\caption{The Erd\H{o}s--Mills decomposition of the vertex set around 4, 5 and $b_1$.}\end{figure}
+\paragraph{Basic constraints.} $A$ has no green triangle and $B$ no red triangle, else adding $4$ gives a bad set.
+\begin{itemize}
+\item $A_1$ has no red $K_4$ (add $5$) and no green triangle, so $|A_1|\le R(3,4)-1=8$.
+\item $A_2$ is red, since a green edge in it, with $4,5$, is bad. With $a_2=\min A_2$ we get $|A_2|\le a_2-1$.
+\item $B_1$ has no red triangle and no green set of size $b_1-1$.
+\item $B_2$ is green, since a red edge in it, with $b_1$, is a red triangle in $B$. With $b_2=\min B_2$ we get $|B_2|\le b_2-1$.
+\end{itemize}
+Every $v$ with $5<v<\min(a_2,b_1)$ lies in $A_1$, so $\min(a_2,b_1)\le14$. Every $v$ with $5<v<b_1$ lies in $A$, so $b_1\le 6+|A_1|+|A_2\cap[6,b_1)|\le 13+a_2$. If $B=\emptyset$ or $A_2=\emptyset$, the corresponding terms vanish and the bounds below only improve.
+
+\begin{figure}[H]\centering\includegraphics[width=.9\linewidth]{fig/cases.pdf}\caption{The case analysis and the largest $N$ each case allows.}\end{figure}
+\paragraph{Case I: $b_1\le14$.} Lemma \ref{lem:tf} with $t=12$ gives $|B_1|\le77$. Let $c_1<c_2$ be $a_2,b_2$ in increasing order. Below $c_1$ lie only $4,5,b_1$ and elements of $A_1\cup B_1$, so $c_1\le 4+3+8+77=92$, and the set starting at $c_1$ has at most $91$ elements. Then $c_2\le 4+3+8+77+91=183$, and the other set has at most $182$. By \eqref{eq:count}, $N-3\le3+8+77+91+182=361$, so $N\le364$.
+
+\paragraph{Case II: $15\le b_1\le26$.} Now $[6,14]\subset A$ and $a_2\le14$.
+
+\emph{II(a): $A_1\cap[6,14]$ contains a red triangle $xyz$.} Here $|A_2|\le13$ and $|B_1|\le238$. The set $C=\{5,x,y,z\}$ is red of size $4$. Lemma \ref{lem:cap} with $D=B_2$ gives $|B_2|\le 3+10+11+12=36$. Hence $N-3\le3+8+13+238+36=298$, so $N\le301$.
+
+\emph{II(b): it contains none.} It has no green triangle either, so $|A_1\cap[6,14]|\le5$ and $|A_2\cap[6,14]|\ge4$. Thus $a_2\le11$, $|A_2|\le10$ and $b_1\le24$. Lemma \ref{lem:tf} with $t=22$ gives $|B_1|\le206$. Below $b_2$ lie only $4,5,b_1$ and elements of $A_1\cup A_2\cup B_1$, so $b_2\le 4+3+8+10+206=231$ and $|B_2|\le230$. Hence $N-3\le3+8+10+206+230=457$, so $N\le460$.
+
+\paragraph{Case III: $b_1\ge27$.} This case is impossible \cite{em}; we include the argument. Since $b_1\le13+a_2$ we have $a_2\ge14$, hence $a_2=14$, $b_1=27$, $A_1=[6,13]$ and $A_2=[14,26]$. The set $[5,9]$ is not red, so some $pq$ with $6\le p<q\le9$ is green. The red neighbours of $p$ in $A_2$, with $p$, form a red set, so number at most $p-2\le6$; hence $p$ has at least $7$ green neighbours there. Its red neighbours in $A_1$ contain no red triangle (add $5,p$) and no green triangle, so number at most $5$; hence at least $2$ are green. The green neighbourhood $G$ of $p$ in $A_1\cup A_2$ therefore has at least $9$ elements and contains $q$. A green edge in $G$, with $4,p$, would be bad. So $G$ is red, $\min G\le q\le9\le|G|$, a contradiction. \qed
+
+\begin{table}[h]\centering\begin{tabular}{lrr}\toprule case & largest possible $N$ & binding tool\\\midrule
+I & 364 & Shearer\\ II(a) & 301 & capacity lemma\\ II(b) & 460 & Shearer\\ III & impossible & direct\\\bottomrule\end{tabular}\caption{The case analysis.}\end{table}
+
+\section{The lower bound}
+\begin{theorem}\label{thm:low}
+$R(4)\ge45$.
+\end{theorem}
+\begin{proof}
+The colouring of $\{4,\dots,44\}$ in Appendix \ref{app:c} (Figure \ref{fig:c}) is good: for each vertex $a$ and each colour, the largest homogeneous set with minimum $a$ has fewer than $a$ elements. This is a finite check by exhaustive clique enumeration.
+\end{proof}
+The colouring was found by weighted local search over its $820$ pairs, extending $N$ one vertex at a time, and verified by an independent clique enumerator. Failure of the search for larger $N$ says nothing about upper bounds.
+\begin{figure}[H]\centering\includegraphics[width=.62\linewidth]{fig/certificate.pdf}\caption{The good colouring of $\{4,\dots,44\}$; the two colours are red and green.}\label{fig:c}\end{figure}
+
+
+\section{Computational method and verification}
+\subsection{Search}
+The variables are the pairs of $\{4,\dots,N\}$. Starting from a random or previously found colouring, the search repeatedly picks a minimum $a$ and looks for a bad set with that minimum by branch and bound with a greedy colouring bound. When one is found, one of its pairs is flipped. The pair chosen minimises a weight equal to the number of earlier flips of that pair, with small random noise; pairs flipped in the last seven steps are excluded, with probability $0.02$ the weight is ignored, and all weights are halved every $200{,}000$ flips. The colouring is accepted when every minimum is free of bad sets.
+
+The vertex set was grown incrementally: the colouring found for $N$ initialises the search for $N+1$. The final two steps are deterministic given the seed and the initial file, and reproduce the certificates byte for byte.
+\begin{table}[H]\centering\begin{tabular}{ccccr}\toprule from & to $N$ & seed & pairs & flips\\\midrule 42 & 43 & 11 & 780 & 14,408,512\\ 43 & 44 & 22 & 820 & 55,341,151\\\bottomrule\end{tabular}\caption{Recorded search runs.}\end{table}
+Attempts to reach $N=45$ within a limit of about 140 seconds per run did not succeed. This is not evidence that no good colouring exists.
+\subsection{Why the certificate can be trusted}
+Correctness does not depend on the search. Goodness is decided by exhaustive clique enumeration, implemented twice, in Python and in C++. The Python checker is additionally compared with brute force over all candidate sets on random small colourings, and is tested to reject a colouring with a planted bad set.
+\subsection{Cross-check of the known values}
+A direct CNF encoding has one variable per pair and two clauses per candidate set. A small complete solver confirms satisfiability at $N=R(k)-1$ and unsatisfiability at $N=R(k)$ for $(k,R(k))=(1,6),(2,8),(3,13)$, in agreement with \cite{em}.
+
+\section{Anatomy of the certificate}
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{fig/profile.pdf}\caption{For every minimum $a$, the largest green and red homogeneous sets, against the largest allowed size.}\end{figure}
+The constraints bind only for small minima: for larger $a$ the allowed size $a-1$ far exceeds what the colouring contains. This suggests that any improvement of the lower bound must be won among the first few vertices.
+\begin{table}[H]\centering\begin{tabular}{rrrr}\toprule $a$&green&red&allowed\\\midrule
+\input{profile.tex}
+\end{tabular}\caption{Largest homogeneous set with minimum $a\le20$.}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{fig/degrees.pdf}\caption{Colour degrees of the vertices in the certificate.}\end{figure}
+\section{Related small values}
+Let $R(k;3)$ be the least $N$ forcing a green triangle or a red bad set in $\{k,\dots,N\}$. These small values are treated by Mills \cite{mills}. Exhaustive backtracking reproduces $R(1;3)=6$, $R(2;3)=8$ and $R(3;3)=11$. It also finds valid colourings showing $R(4;3)\ge18$; the search did not terminate, and no priority is claimed for this bound.
+
+\section{Discussion}
+\subsection{Answer to the central question}
+Absolutely: no (Theorem~\ref{thm:noabs}). Relative to any uniformly effective sound class: yes (Theorem~\ref{thm:uniform}). With natural statements: at several calibrated levels. A uniform method giving natural statements for every effective class is not known.
+
+The number $R(4)$ is a different kind of limit. It is decidable by a finite search, so no independence from strong theories is at stake, yet the gap $45\le R(4)\le278$ shows how far decidability in principle is from resolution in practice.
+\subsection{Open problems}
+\begin{enumerate}
+\item Narrow $45\le R(4)\le278$ and publish a full proof of the upper bound.
+\item Determine $R(4;3)$, for which our search gives $R(4;3)\ge18$ (compare with the table of \cite{mills}).
+\item Give a criterion of naturalness invariant under reformulation.
+\item Find arithmetical statements from mainstream practice independent of $\ZFC$.
+\end{enumerate}
+\section*{Claims and evidence}
+\begin{center}\small\begin{tabular}{p{4cm}p{8.5cm}}\toprule Claim & Evidence\\\midrule
+$R(4)\ge45$ & explicit certificate; two exhaustive verifiers\\
+$R(4)\le278$ & stated by Mills \cite{mills}\\
+$R(4)\le461$ (weaker) & written proof; arithmetic rechecked by script (the logic is not machine-checked)\\
+$R(1),R(2),R(3)$ & due to \cite{em}; reproduced by an independent solver\\
+Sections 4--10 & classical theorems, proved here or cited\\\bottomrule\end{tabular}\end{center}
+\section*{Code and data availability}
+The certificates, verifiers, search program, tests and figure scripts are available at \url{https://github.com/ayoubissa344-ship-it/r4-bounds}.
+\section*{Statement of origin}
+The curiosity behind this work began several months before the central question took its present form.
+\appendix
+\section{The colouring certifying $R(4)\ge45$}\label{app:c}
+Row $i$ gives the colours of $\{i,j\}$ for $j=i+1,\dots,44$, in blocks of five ($1$ = red, $0$ = green).
+{\footnotesize\begin{longtable}{rl}\toprule $i$ & colours\\\midrule\endhead
+\input{rows.tex}
+\end{longtable}}
+
+\begin{thebibliography}{99}\small
+\bibitem{godel} K. G\"odel, \"Uber formal unentscheidbare S\"atze der Principia Mathematica und verwandter Systeme I, \emph{Monatsh. Math. Phys.} 38 (1931), 173--198.
+\bibitem{turing} A. M. Turing, On computable numbers, with an application to the Entscheidungsproblem, \emph{Proc. London Math. Soc.} 42 (1936), 230--265.
+\bibitem{rosser} J. B. Rosser, Extensions of some theorems of G\"odel and Church, \emph{J. Symbolic Logic} 1 (1936), 87--91.
+\bibitem{gentzen} G. Gentzen, Die Widerspruchsfreiheit der reinen Zahlentheorie, \emph{Math. Ann.} 112 (1936), 493--565.
+\bibitem{turing39} A. M. Turing, Systems of logic based on ordinals, \emph{Proc. London Math. Soc.} 45 (1939), 161--228.
+\bibitem{feferman} S. Feferman, Transfinite recursive progressions of axiomatic theories, \emph{J. Symbolic Logic} 27 (1962), 259--316.
+\bibitem{godelL} K. G\"odel, \emph{The Consistency of the Continuum Hypothesis}, Princeton University Press, 1940.
+\bibitem{cohen} P. J. Cohen, The independence of the continuum hypothesis, \emph{Proc. Natl. Acad. Sci. USA} 50 (1963), 1143--1148.
+\bibitem{mat} Yu. V. Matiyasevich, Enumerable sets are Diophantine, \emph{Dokl. Akad. Nauk SSSR} 191 (1970), 279--282.
+\bibitem{davis} M. Davis, Hilbert's tenth problem is unsolvable, \emph{Amer. Math. Monthly} 80 (1973), 233--269.
+\bibitem{goodstein} R. L. Goodstein, On the restricted ordinal theorem, \emph{J. Symbolic Logic} 9 (1944), 33--41.
+\bibitem{kp} L. Kirby and J. Paris, Accessible independence results for Peano arithmetic, \emph{Bull. London Math. Soc.} 14 (1982), 285--293.
+\bibitem{em} P. Erd\H{o}s and G. Mills, Some bounds for the Ramsey--Paris--Harrington numbers, \emph{J. Combin. Theory Ser. A} 30 (1981), 53--70.
+\bibitem{shearer} J. B. Shearer, A note on the independence number of triangle-free graphs, \emph{Discrete Math.} 46 (1983), 83--87.
+\bibitem{mills} G. Mills, Ramsey--Paris--Harrington numbers for graphs, \emph{J. Combin. Theory Ser. A} 38 (1985), 30--37.
+\bibitem{ph} J. Paris and L. Harrington, A mathematical incompleteness in Peano arithmetic, in \emph{Handbook of Mathematical Logic}, North-Holland, 1977, 1133--1142.
+\bibitem{km} A. Kanamori and K. McAloon, On G\"odel incompleteness and finite combinatorics, \emph{Ann. Pure Appl. Logic} 33 (1987), 23--41.
+\bibitem{cichon} E. A. Cichon, A short proof of two recently discovered independence results using recursion theoretic methods, \emph{Proc. Amer. Math. Soc.} 87 (1983), 704--706.
+\bibitem{wainer} S. S. Wainer, A classification of the ordinal recursive functions, \emph{Arch. Math. Logik} 13 (1970), 136--153.
+\bibitem{ks} J. Ketonen and R. Solovay, Rapidly growing Ramsey functions, \emph{Ann. of Math.} 113 (1981), 267--314.
+\bibitem{kruskal} J. B. Kruskal, Well-quasi-ordering, the tree theorem, and Vazsonyi's conjecture, \emph{Trans. Amer. Math. Soc.} 95 (1960), 210--225.
+\bibitem{rs} N. Robertson and P. D. Seymour, Graph minors XX. Wagner's conjecture, \emph{J. Combin. Theory Ser. B} 92 (2004), 325--357.
+\bibitem{frs} H. Friedman, N. Robertson and P. Seymour, The metamathematics of the graph minor theorem, \emph{Contemp. Math.} 65 (1987), 229--261.
+\bibitem{simpson} S. G. Simpson, \emph{Subsystems of Second Order Arithmetic}, 2nd ed., Cambridge University Press, 2009.
+\bibitem{buchholz} W. Buchholz, An independence result for $(\Pi^1_1\text{-CA})+\mathrm{BI}$, \emph{Ann. Pure Appl. Logic} 33 (1987), 131--155.
+\bibitem{speedup} K. G\"odel, \"Uber die L\"ange von Beweisen, \emph{Ergebnisse eines mathematischen Kolloquiums} 7 (1936), 23--24.
+\bibitem{jones} J. P. Jones, Universal Diophantine equation, \emph{J. Symbolic Logic} 47 (1982), 549--571.
+\bibitem{rado} T. Rad\'o, On non-computable functions, \emph{Bell System Tech. J.} 41 (1962), 877--884.
+\bibitem{lr} S. Lin and T. Rad\'o, Computer studies of Turing machine problems, \emph{J. ACM} 12 (1965), 196--212.
+\bibitem{brady} A. H. Brady, The determination of the value of Rado's noncomputable function $\Sigma(k)$ for four-state Turing machines, \emph{Math. Comp.} 40 (1983), 647--665.
+\bibitem{bb5} The bbchallenge Collaboration, Determination of the fifth Busy Beaver value, arXiv:2509.12337 (2025).
+\bibitem{ya} A. Yedidia and S. Aaronson, A relatively small Turing machine whose behavior is independent of set theory, \emph{Complex Systems} 25 (2016), 297--327.
+\bibitem{gap} T. S. Cubitt, D. P\'erez-Garc\'ia and M. M. Wolf, Undecidability of the spectral gap, \emph{Nature} 528 (2015), 207--211.
+\end{thebibliography}
+\end{document}

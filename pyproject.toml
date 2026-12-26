@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "rph-bounds"
+version = "1.0.0"
+requires-python = ">=3.8"
+authors = [{ name = "Ayoub Issa" }]
+[project.urls]
+Repository = "https://github.com/ayoubissa344-ship-it/r4-bounds"
+[project.optional-dependencies]
+figures = ["numpy", "matplotlib"]
+[tool.setuptools.packages.find]
+where = ["src"]

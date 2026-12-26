@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it."
+title: "A lower bound for the Ramsey-Paris-Harrington number R(4)"
+version: 1.0.0
+authors:
+  - family-names: Issa
+    given-names: Ayoub
+license: MIT
+repository-code: https://github.com/ayoubissa344-ship-it/r4-bounds
